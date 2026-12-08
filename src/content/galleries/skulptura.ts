@@ -10,14 +10,16 @@ import type { BilingualGallery, BilingualWork } from "@/lib/gallery";
  * (V.Vankov-Texts WhereToNow-BG/EN), transcribed with only obvious typos corrected.
  */
 
-/** The newest works, shown first. */
+/** The newest works, shown first: three bronzes, then two works on marble bases. */
 const newWorks: BilingualWork[] = [
   {
     title: { bg: "Пиета", en: "Pieta" },
+    lines: { bg: ["бронз"], en: ["bronze"] },
     photos: [{ src: "/assets/pieta.jpg", width: 1353, height: 1800 }],
   },
   {
     title: { bg: "Продължавам", en: "I Go On" },
+    lines: { bg: ["бронз"], en: ["bronze"] },
     photos: [
       { src: "/assets/i-go-on-1.jpg", width: 1350, height: 1800 },
       { src: "/assets/i-go-on-2.jpg", width: 1350, height: 1800 },
@@ -25,6 +27,7 @@ const newWorks: BilingualWork[] = [
   },
   {
     title: { bg: "Моят път", en: "My Way" },
+    lines: { bg: ["бронз"], en: ["bronze"] },
     // Supplied at ~440 px wide: the justified row keeps them near native size.
     photos: [
       { src: "/assets/my-way-1.jpg", width: 441, height: 594 },
@@ -32,6 +35,17 @@ const newWorks: BilingualWork[] = [
       { src: "/assets/my-way-3.jpg", width: 448, height: 596 },
       { src: "/assets/my-way-4.jpg", width: 443, height: 594 },
     ],
+  },
+  // Added in the owner's revision of 2026-12-08, after the three bronzes.
+  {
+    title: { bg: "(почти) моят човек", en: "(Almost) The One" },
+    lines: { bg: ["кована мед, мраморен постамент"], en: ["forged copper, marble base"] },
+    photos: [{ src: "/assets/almost-the-one.jpg", width: 1355, height: 768 }],
+  },
+  {
+    title: { bg: "Твоите компромиси", en: "Your Compromises" },
+    lines: { bg: ["стомана, мраморен постамент"], en: ["steel, marble base"] },
+    photos: [{ src: "/assets/your-compromises.jpg", width: 1376, height: 783 }],
   },
 ];
 
