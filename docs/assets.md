@@ -10,7 +10,7 @@ A Squarespace site: **every** image is served from `images.squarespace-cdn.com`,
 `public/assets/<basename>`. The `?format=2500w` query on each line selects the CDN's largest sensible
 rendition; `scripts/fetch-assets.sh` strips it from the local filename.
 
-**81 files, 15.9 MB** after optimisation (22.0 MB as downloaded, −28%). Four more were downloaded and then retired — see "Retired assets" below. No videos, no PDFs — the four
+**80 files, 15.9 MB** after optimisation (22.0 MB as downloaded, −28%). Five more were downloaded and then retired — see "Retired assets" below. No videos, no PDFs — the four
 exhibition films are YouTube embeds, not hosted files.
 
 ## Deriving the list

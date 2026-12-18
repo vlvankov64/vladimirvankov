@@ -1,6 +1,6 @@
 # Deploying to Vercel
 
-The target is push-to-deploy: **a push to `prod` publishes the site**, every other branch gets a
+The target is push-to-deploy: **a push to `main` publishes the site**, every other branch gets a
 private preview URL. This file is the runbook — one-time setup first, then the loop you use forever
 after.
 
@@ -52,17 +52,10 @@ git push -u origin <branch>
 4. Press **Deploy**. The first build takes a couple of minutes; after that you get a URL like
    `<project>-<hash>.vercel.app`.
 
-### 4. Point production at `prod`
+### 4. Production branch
 
-Vercel picks `main` as the production branch by default. To make it `prod`:
-
-1. Project → **Settings** → **Environments** → click the **Production** environment.
-2. Under **Branch Tracking**, change the branch name to `prod` and **Save**.
-
-Then create the branch when you are ready to publish. Until `prod` exists there is simply no
-production deployment — a useful state to sit in while the original is still the live site, because
-**preview deployments are `noindex` automatically** and cannot be picked up by search engines, while
-a production deployment on a `.vercel.app` URL can be.
+Vercel's default, `main`, is the production branch, so nothing needs setting. Every other branch gets
+a preview, which is `noindex` automatically.
 
 ### 5. Node version
 
@@ -81,12 +74,12 @@ git push -u origin some-change        # → Vercel builds a preview URL, noindex
 Open a PR and Vercel comments the preview link on it. When it is good:
 
 ```bash
-git switch prod                       # first time: git switch -c prod <branch>
-git merge --ff-only some-change       # or merge the PR into prod on GitHub
-git push origin prod                  # → production deployment
+git switch main
+git merge --ff-only some-change       # or merge the PR into main on GitHub
+git push origin main                  # → production deployment
 ```
 
-That is the whole mechanism: **push to `prod` = deploy to production**, push to anything else =
+That is the whole mechanism: **push to `main` = deploy to production**, push to anything else =
 private preview. No CLI and nothing to install locally — which matters here, since there is no Node
 on this machine to install the Vercel CLI with.
 
@@ -135,8 +128,5 @@ change.
 - **Commit authorship controls deploys.** On a private org repo, a commit only deploys if its author
   is a member of the Vercel team. If someone's pushes silently stop producing deployments, that is
   why — a Viewer seat is not enough to deploy.
-- **The production `.vercel.app` URL is public and indexable.** Previews are not. If a production
-  deployment exists before the domain cutover, either accept that or keep `prod` unpushed until you
-  want the site live.
 - **Build limit is 45 minutes.** A static site of this size takes about a minute; this only matters
   if something goes badly wrong.

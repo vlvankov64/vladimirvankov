@@ -38,8 +38,10 @@ which the older `sqs-block` walker misses entirely), `item-pagination` (prev/nex
 
 ## How to redo the research
 
+The old site is offline: its domain now serves this rebuild. The pages saved in `reference/raw/` are
+the source from here on.
+
 ```bash
-./scripts/snapshot.sh        # every route in scripts/routes.txt → reference/raw/ (gitignored)
 ./scripts/fetch-assets.sh    # every entry in scripts/assets.txt → public/ (committed)
 ./bin/dev optimize           # downscale and recompress
 ./bin/dev dims               # tabulate
@@ -86,8 +88,6 @@ Very small, which is why the rebuild is almost entirely Server Components.
   and inbound links depend on them.
 - **Caption sizes vary within a gallery** (`sqsrte-small` on some works, not others) — an editing
   artefact, normalised to one treatment.
-- **Poppins has no Cyrillic subset** on Google Fonts. The original has the same gap; Cyrillic body
-  copy falls back to the system stack in both.
 
 ## The target is monolingual
 
@@ -102,8 +102,7 @@ in `docs/routes.md`.
 ## Ownership
 
 The target is a personal portfolio site for a working artist, cloned here at the repo owner's
-direction as a test of this framework; the repo is deliberately disconnected from any remote and
-nothing is published. The site's `robots.txt` is Squarespace's default, which disallows a long list
+direction; the rebuild is now live on his domain. The site's `robots.txt` is Squarespace's default, which disallows a long list
 of AI training crawlers — worth recording, since it is the owner's stance to honour, and it is the
 reason the scrape was a direct `curl` of specific pages at explicit request rather than a crawl.
 

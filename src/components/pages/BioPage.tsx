@@ -7,7 +7,7 @@ export function BioPage({ locale }: { locale: Locale }) {
   return (
     <BioProfile
       name={name[locale]}
-      portrait={portrait}
+      portrait={{ ...portrait, alt: name[locale] }}
       standfirst={standfirst[locale]}
       groups={groups.map((group) => ({
         heading: group.heading?.[locale],

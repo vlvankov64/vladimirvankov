@@ -27,7 +27,8 @@ export function Header({ locale }: { locale: Locale }) {
   const strings = ui[locale];
 
   return (
-    <header className="sticky top-0 z-50 border-b border-ink/8 bg-paper/90 backdrop-blur-md">
+    // No backdrop-filter here: it would make the header the containing block of MobileNav's fixed panel.
+    <header className="sticky top-0 z-50 border-b border-ink/8 bg-paper">
       <Container className="relative flex flex-col items-center gap-3 py-4 lg:gap-4 lg:py-5">
         <ul className="absolute top-4 left-5 flex items-center gap-4 sm:left-8 lg:top-6 lg:left-12">
           {social.map((link) => {
@@ -59,7 +60,7 @@ export function Header({ locale }: { locale: Locale }) {
         >
           <Image
             src={siteLogo.src}
-            alt={siteLogo.alt}
+            alt={strings.siteName}
             width={siteLogo.width}
             height={siteLogo.height}
             sizes="140px"

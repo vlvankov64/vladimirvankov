@@ -7,9 +7,9 @@ The page inventory and porting tracker for **the current target**, which is set 
 ## This target
 
 A Squarespace portfolio site for a sculptor, in Bulgarian: four galleries, a biography, a news
-list. **11 URLs upstream, 9 pages ported**, two upstream duplicates that redirect (below).
+list. **11 URLs upstream, 9 pages ported, 2 added since**, two upstream duplicates that redirect (below).
 
-The rebuild is **bilingual**: those 9 pages exist in Bulgarian and English, so 18 routes are built.
+The rebuild is **bilingual**: those 11 pages exist in Bulgarian and English, so 22 routes are built.
 Bulgarian keeps the target's own unprefixed URLs; English sits under `/en`. See "Languages" below.
 
 The target publishes a `sitemap.xml`, so the inventory came from there and was then checked against
@@ -89,10 +89,10 @@ reviewed one.
 
 ## Navigation
 
-One flat set, eight links, in this order: Скулптура, Бижута, Стъклена пластика, Картини, Биография,
-Рецензии, Филми, Новини — plus Instagram and Facebook icons. Рецензии and Филми are not on the
-original; they were added in the owner's revision of 2026-11-17 (see below). No dropdowns, no logo image, and no pages linked from body copy
-only. Transcribed into `mainNav` in `src/lib/nav.ts`.
+One flat set, seven links, in this order: Скулптура, Бижута, Стъклена пластика, Картини, Биография,
+Рецензии, Филми — plus Instagram and Facebook icons. Новини is hidden, and out of the sitemap, until its posts have real
+text; the pages themselves still answer. Рецензии and Филми are not on the original; they were added in the owner's revision of 2026-11-17 (see below). No dropdowns, no logo image, and no pages linked from body copy
+only. Transcribed into `nav` in `src/lib/nav.ts`.
 
 The four galleries are also chained by prev/next pagination at the foot of each:
 Скулптура ↔ Бижута ↔ Стъклена пластика ↔ Картини. That order lives in `galleryChain`, and
@@ -131,7 +131,7 @@ Nothing outstanding. The exhibition statement was dropped by the owner; the cycl
 ## Owner's revision of 2026-11-17
 
 The first content pass, from `planned_changes/2026.11.17/корекции сайт.docx` (gitignored). It
-deliberately diverges from the original, so `compare.sh` no longer matches on these points:
+deliberately diverges from the original, so it no longer matches the original on these points:
 
 - Logo is a framed home button captioned Начало / Home; one sans face (Montserrat) everywhere;
   larger header and footer nav.

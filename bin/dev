@@ -27,7 +27,7 @@ Code
   lint:fix           ESLint --fix
   format             Prettier --write
   format:check       Prettier --check
-  check              typecheck + lint + format:check
+  check              typecheck + lint + format:check + asset names
   build              Production build
 
 Dependencies
@@ -63,7 +63,7 @@ case "$cmd" in
   # Confusing failure, unrelated to the app code, so it is pinned rather than left
   # to whatever the service happens to define.
   build)       exec "${DC[@]}" run --rm -e NODE_ENV=production web npm run build "$@" ;;
-  check)       exec "${RUN[@]}" sh -c "npm run typecheck && npm run lint && npm run format:check" ;;
+  check)       exec "${RUN[@]}" npm run check ;;
 
   dims)        exec "${RUN[@]}" node scripts/asset-dims.mjs "$@" ;;
   optimize)    exec "${RUN[@]}" node scripts/optimize-assets.mjs "$@" ;;

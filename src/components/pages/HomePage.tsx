@@ -1,6 +1,6 @@
 import { HomeHero, PortfolioGrid } from "@/components/sections";
-import type { Locale } from "@/lib/i18n";
-import { labelFor, localizePath } from "@/lib/nav-helpers";
+import { localizePath, type Locale } from "@/lib/i18n";
+import { labelFor } from "@/lib/nav";
 import { portfolioCards, portfolioHeading, portrait, signature, statement } from "@/content/home";
 
 /** The home page, shared by both locales. Composition only. */

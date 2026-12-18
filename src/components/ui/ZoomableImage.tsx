@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 export type ZoomableImageProps = {
   src: string;
@@ -10,9 +10,15 @@ export type ZoomableImageProps = {
   height: number;
   sizes: string;
   priority?: boolean;
-  className?: string;
   /** Accessible verb for the trigger, e.g. "enlarge" — supplied per locale. */
   zoomLabel: string;
+  /** Text of the close button — supplied per locale. */
+  closeLabel: string;
+};
+
+// Guarded because StrictMode attaches refs twice, and older browsers throw on a second call.
+const showModal = (dialog: HTMLDialogElement | null) => {
+  if (dialog && !dialog.open) dialog.showModal();
 };
 
 /**
@@ -24,6 +30,8 @@ export type ZoomableImageProps = {
  * rendered. The full-size view reuses the same `next/image` source, so opening it
  * costs one larger transform of a file already in cache, not a new download of an
  * unoptimised original.
+ *
+ * A native modal `<dialog>`: the browser handles Escape, focus and the inert page behind.
  */
 export function ZoomableImage({
   src,
@@ -32,23 +40,10 @@ export function ZoomableImage({
   height,
   sizes,
   priority = false,
-  className = "",
   zoomLabel,
+  closeLabel,
 }: ZoomableImageProps) {
   const [open, setOpen] = useState(false);
-
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
-    };
-    document.addEventListener("keydown", onKey);
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = "";
-    };
-  }, [open]);
 
   return (
     <>
@@ -65,17 +60,18 @@ export function ZoomableImage({
           height={height}
           sizes={sizes}
           priority={priority}
-          className={`h-auto w-full transition-transform duration-700 ease-gentle group-hover:scale-[1.02] ${className}`}
+          className="h-auto w-full transition-transform duration-700 ease-gentle group-hover:scale-[1.02]"
         />
       </button>
 
       {open && (
-        <div
-          role="dialog"
-          aria-modal="true"
+        <dialog
+          ref={showModal}
           aria-label={alt}
-          onClick={() => setOpen(false)}
-          className="fixed inset-0 z-100 flex cursor-zoom-out items-center justify-center bg-ink/95 p-4 sm:p-8"
+          onClose={() => setOpen(false)}
+          // Also catches the button's click, which bubbles here.
+          onClick={(event) => event.currentTarget.close()}
+          className="fixed inset-0 flex h-dvh max-h-none w-full max-w-none cursor-zoom-out items-center justify-center bg-ink/95 p-4 sm:p-8"
         >
           <Image
             src={src}
@@ -85,8 +81,13 @@ export function ZoomableImage({
             sizes="100vw"
             className="max-h-full w-auto max-w-full object-contain"
           />
-          <span className="absolute top-5 right-6 caption-label text-paper/60">ESC</span>
-        </div>
+          <button
+            type="button"
+            className="absolute top-2 right-3 cursor-pointer bg-ink/70 p-3 caption-label text-paper"
+          >
+            {closeLabel}
+          </button>
+        </dialog>
       )}
     </>
   );

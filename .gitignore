@@ -38,6 +38,5 @@ next-env.d.ts
 # planning notes
 /planned_changes/
 
-# scraped reference material
-/reference/raw/
+# old comparison screenshots
 /reference/compare/

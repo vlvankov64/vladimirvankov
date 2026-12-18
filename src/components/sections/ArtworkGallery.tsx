@@ -48,6 +48,8 @@ export type ArtworkGalleryProps = {
   layout?: "grid" | "justified";
   /** Accessible verb for the lightbox trigger, e.g. "enlarge" — supplied per locale. */
   zoomLabel: string;
+  /** Text of the lightbox's close button. */
+  closeLabel: string;
 };
 
 type WorkProps = {
@@ -56,6 +58,7 @@ type WorkProps = {
   layout: "grid" | "justified";
   priority: boolean;
   zoomLabel: string;
+  closeLabel: string;
   /** h2 for top-level works, h3 inside a group's h2. */
   titleAs?: "h2" | "h3";
 };
@@ -63,7 +66,7 @@ type WorkProps = {
 /** Tallest a justified row may get, in px. */
 const MAX_ROW_HEIGHT = 720;
 
-function Photos({ artwork, columns, layout, priority, zoomLabel }: WorkProps) {
+function Photos({ artwork, columns, layout, priority, zoomLabel, closeLabel }: WorkProps) {
   const { images } = artwork;
   if (images.length === 0) return null;
 
@@ -78,6 +81,7 @@ function Photos({ artwork, columns, layout, priority, zoomLabel }: WorkProps) {
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 900px"
           priority={priority}
           zoomLabel={zoomLabel}
+          closeLabel={closeLabel}
         />
       </div>
     );
@@ -104,6 +108,7 @@ function Photos({ artwork, columns, layout, priority, zoomLabel }: WorkProps) {
                 sizes={`(max-width: 640px) 100vw, ${Math.ceil((ratio / total) * 100)}vw`}
                 priority={priority && index === 0}
                 zoomLabel={zoomLabel}
+                closeLabel={closeLabel}
               />
             </div>
           );
@@ -126,6 +131,7 @@ function Photos({ artwork, columns, layout, priority, zoomLabel }: WorkProps) {
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
           priority={priority && index === 0}
           zoomLabel={zoomLabel}
+          closeLabel={closeLabel}
         />
       ))}
     </div>
@@ -189,8 +195,9 @@ export function ArtworkGallery({
   columns = 3,
   layout = "grid",
   zoomLabel,
+  closeLabel,
 }: ArtworkGalleryProps) {
-  const shared = { columns, layout, zoomLabel };
+  const shared = { columns, layout, zoomLabel, closeLabel };
 
   return (
     <Section className="py-14 lg:py-24">

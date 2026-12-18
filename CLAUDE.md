@@ -1,49 +1,15 @@
 @AGENTS.md
 
-# web-clone
+# vladimirvankov-web
 
-A framework for **cloning a website and rebuilding it properly**: scrape a live site, inventory it,
-port it page by page into a Next.js codebase, and verify the rebuild against the original at three
-viewport widths.
+The website of the artist Vladimir Vankov, live at https://vladimirvankov.com. It began as a clone of
+his Squarespace site, which this rebuild has replaced, so **the port is finished**: work here is now
+content revisions and fixes. The saved pages of the old site in `reference/raw/` are the only copy.
 
-Nothing here is tied to a particular site. The target lives in **`site.config.json`** at the repo
-root, and every script and metadata route reads it from there:
+**`main` is the live branch: a push to `main` publishes the site.** Work on another branch.
 
-```json
-{
-  "name": "web-clone",
-  "origin": "https://example.com", // the site being cloned
-  "siteUrl": "https://example.com", // canonical URL of the rebuild
-  "title": "Example Site",
-  "description": "Placeholder description for the rebuilt site."
-}
-```
-
-Rename the project in `package.json`, `package-lock.json`, `compose.yaml` and
-`compose.prod.yaml` to match the clone — the framework ships `web-clone` in all four as a
-placeholder. The compose files carry the Docker project name, so changing them starts a fresh set
-of containers and volumes; drop the old ones with `docker compose -p <old-name> down -v`.
-
-## The process, end to end
-
-1. **Point at the target.** Edit `site.config.json`.
-2. **Recon.** Identify the stack, the JS surface and the media roots — `docs/research-notes.md` has
-   the procedure. Findings land in that file.
-3. **Inventory the routes.** Crawl hrefs until the set converges, into `scripts/routes.txt` and
-   `docs/routes.md`. Do not derive the list from the navigation — see the gotchas.
-4. **Snapshot.** `./scripts/snapshot.sh` writes every route's HTML to `reference/raw/` (gitignored).
-5. **Inventory and fetch the media.** Derive `scripts/assets.txt` from the snapshots, then
-   `./scripts/fetch-assets.sh`. Record what arrived in `docs/assets.md`.
-6. **Extract the design tokens** into `src/app/globals.css` and document them in
-   `docs/design-tokens.md`.
-7. **Port the pages, one at a time as they are asked for by name.** Use the `port-page` skill or the
-   `page-porter` agent. Register each component in `docs/components.md`.
-8. **Verify** with `./scripts/compare.sh <route>` — see "Verifying fidelity" below.
-9. **Content changes come last**, as a separate human-driven pass over `content.ts` files.
-
-**"Faithful" means close, not pixel-perfect.** Match the layout, structure and feel; do not chase
-exact pixels. Later content passes usually change the design anyway, so time spent tuning a few
-pixels is spent twice.
+Site settings live in **`site.config.json`**: `siteUrl` is the canonical address (no `www`, which
+redirects) and `origin` the old site's address.
 
 ## There is no Node.js on this machine
 
@@ -54,7 +20,7 @@ Everything goes through `./bin/dev`:
 ./bin/dev up            # dev server → http://localhost:3000
 ./bin/dev down          # stop (-v also drops the node_modules/.next volumes)
 ./bin/dev logs -f       # tail dev server output
-./bin/dev check         # typecheck + lint + format:check — run before calling work done
+./bin/dev check         # typecheck + lint + format:check + asset names — run before calling work done
 ./bin/dev typecheck     # tsc --noEmit
 ./bin/dev lint:fix      # ESLint --fix
 ./bin/dev install <pkg> # npm install; package-lock.json updates on the host
@@ -73,7 +39,7 @@ dependency changes on its own.
 ## Architecture
 
 ```
-site.config.json              The target. One file, read by src/lib/site.ts and every script
+site.config.json              Site settings, read by src/lib/site.ts and the scripts
 src/app/<route>/page.tsx      Composition only — imports sections, passes content in
 src/app/<route>/content.ts    Typed copy, image refs, lists  ← later content edits land here
 src/app/globals.css           Tailwind v4 @theme — the design tokens
@@ -81,11 +47,10 @@ src/components/layout/        Header, nav, Footer
 src/components/sections/      Page-level section blocks, exported via ./index.ts
 src/components/ui/            Primitives (Container, Section, Button, …)
 src/lib/nav.ts                The nav tree — one source of truth for header and footer
-src/lib/site.ts               site.config.json, typed
+src/lib/site.ts               The canonical URL, from site.config.json
 public/                       Downloaded media, paths mirroring the target exactly
-scripts/                      Scrape, fetch, compare; routes.txt and assets.txt are the inventories
-reference/raw/                HTML snapshots of the target (gitignored)
-reference/compare/            Comparison sheets (gitignored)
+scripts/                      Media tools and checks; routes.txt and assets.txt are the inventories
+reference/raw/                Saved pages of the old site — committed, cannot be fetched again
 ```
 
 ### If the rebuild is multilingual
@@ -146,8 +111,7 @@ Do not inline page copy into components.
   Originals are often weak here — improving it is in scope.
 - **Brand colours are tokens, never hex literals in markup.** Add them to `globals.css` and record
   them in `docs/design-tokens.md`.
-- Prettier and ESLint run automatically on every file written (a hook, see `.claude/settings.json`).
-  Do not hand-format.
+- Format with `./bin/dev format`, not by hand.
 
 ### File layout for a page
 
@@ -180,37 +144,13 @@ Asset filenames are **copied, never retyped** — see the case-sensitivity gotch
 | `docs/design-tokens.md`  | Palette, type scale, spacing, and what the original's inconsistencies normalised to      |
 | `docs/assets.md`         | Every media file, with sizes, dimensions and traps                                       |
 | `docs/research-notes.md` | How the target is built and how to redo the research; things noticed but not acted on    |
-| `docs/deployment.md`     | Vercel runbook: push `prod` to publish                                                   |
-| `reference/raw/*.html`   | Snapshot of every page of the target. **Gitignored** — run `./scripts/snapshot.sh`       |
+| `docs/deployment.md`     | Vercel runbook: push `main` to publish                                                   |
+| `reference/raw/*.html`   | Saved pages of the old site. **Committed** — the only copy                               |
 | `scripts/routes.txt`     | Machine-readable route list; also drives `sitemap.ts`                                    |
 | `scripts/assets.txt`     | Machine-readable media list                                                              |
 
 If the target is itself a Tailwind site, its utility classes survive in the served markup and the
 snapshots show real class names and breakpoints. Read them rather than guessing from screenshots.
-
-## Verifying fidelity
-
-`./scripts/compare.sh <route>` screenshots the original and the local build side by side at 390 /
-834 / 1440 px and writes a sheet to `reference/compare/`. Use it rather than eyeballing a single
-desktop screenshot — its job is to catch the structural mistakes that are easy to miss, not to drive
-the last few pixels out.
-
-**The bar is "a reader would call these the same page."** Worth fixing:
-
-- sections missing, in the wrong order, or with the wrong content
-- a layout that differs in kind — one column where the original has two, image on the wrong side
-- anything broken or unreadable at 390 px
-- wrong image, or wrong copy
-
-Not worth fixing:
-
-- text wrapping onto a different number of lines, or headings breaking at a different word
-- a few pixels of padding, margin or border radius
-- font rendering, antialiasing and image compression differences
-- small colour differences that are not one of the brand tokens
-
-If a difference is only visible by flicking between the two screenshots, it is not a difference.
-Note it and move on.
 
 ## Gotchas
 
@@ -233,8 +173,8 @@ Note it and move on.
 - **Asset filename case is a production-only trap.** Copy filenames from the snapshot, never retype
   them; uppercase extensions such as `.JPG` are common. Getting the case wrong **passes in dev and
   fails in production**: dev serves `public/` over the case-insensitive macOS bind mount, the
-  production image over a case-sensitive Linux layer, and so does Vercel. `./bin/dev prod` catches
-  it; nothing else does.
+  production image over a case-sensitive Linux layer, and so does Vercel. `./bin/dev check`
+  compares every name in `src/` with the files on disk.
 - **Expect more link sets than you think.** A header nav, a footer nav that adds pages the header
   omits, and pages linked from **neither** — reachable only from body copy. `src/lib/nav.ts` holds
   the nav trees; `scripts/routes.txt` holds the authoritative inventory.

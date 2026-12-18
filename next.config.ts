@@ -22,6 +22,9 @@ const nextConfig: NextConfig = {
     "/sitemap.xml": ["./scripts/routes.txt"],
   },
 
+  // Two root layouts leave no shared one for a 404: src/app/global-not-found.tsx is it.
+  experimental: { globalNotFound: true },
+
   images: {
     // Scraped media tends to be enormous and unoptimised; next/image re-encodes to
     // these formats at request time.

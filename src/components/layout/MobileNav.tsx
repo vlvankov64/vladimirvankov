@@ -61,9 +61,9 @@ export function MobileNav({
       <div
         id="mobile-menu"
         hidden={!open}
-        className="fixed inset-0 z-40 flex flex-col justify-center bg-paper px-8"
+        className="fixed inset-0 z-40 flex flex-col overflow-y-auto bg-paper px-8 py-16"
       >
-        <nav aria-label={labels.nav}>
+        <nav aria-label={labels.nav} className="my-auto">
           <ul className="flex flex-col gap-6">
             {items.map((item) => (
               <li key={item.href}>

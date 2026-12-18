@@ -20,7 +20,6 @@ export const name: Localized<string> = {
 
 export const portrait = {
   src: "/assets/_DSF6411.jpg",
-  alt: "Владимир Ванков",
   width: 1333,
   height: 2000,
 };

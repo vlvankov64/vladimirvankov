@@ -20,11 +20,10 @@ export const ui: Localized<{
   openMenu: string;
   closeMenu: string;
   enlarge: string;
-  closeHint: string;
+  close: string;
   previous: string;
   next: string;
   languageLabel: string;
-  skipToContent: string;
   /** Caption under the logo, which is the home link. */
   home: string;
 }> = {
@@ -37,11 +36,10 @@ export const ui: Localized<{
     openMenu: "Отвори менюто",
     closeMenu: "Затвори менюто",
     enlarge: "увеличи",
-    closeHint: "ESC затваря",
+    close: "Затвори",
     previous: "Предишно",
     next: "Следващо",
     languageLabel: "Език",
-    skipToContent: "Към съдържанието",
     home: "Начало",
   },
   en: {
@@ -53,11 +51,10 @@ export const ui: Localized<{
     openMenu: "Open menu",
     closeMenu: "Close menu",
     enlarge: "enlarge",
-    closeHint: "ESC to close",
+    close: "Close",
     previous: "Previous",
     next: "Next",
     languageLabel: "Language",
-    skipToContent: "Skip to content",
     home: "Home",
   },
 };

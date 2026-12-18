@@ -44,15 +44,6 @@ export function canonicalPath(path: string): string {
   return path || "/";
 }
 
-/** Which locale a pathname belongs to. */
-export function localeFromPath(path: string): Locale {
-  for (const locale of locales) {
-    if (locale === defaultLocale) continue;
-    if (path === `/${locale}` || path.startsWith(`/${locale}/`)) return locale;
-  }
-  return defaultLocale;
-}
-
 /**
  * `alternates.languages` for a route's metadata, so each page declares its counterpart
  * in the other language. `x-default` points at the unprefixed default.

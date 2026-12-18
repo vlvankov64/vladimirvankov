@@ -23,22 +23,22 @@ annotate their exports with it — that is what makes the type checker catch con
 
 ## Layout
 
-| Component   | Props                                         | Used by    | Notes                                                                                                                |
-| ----------- | --------------------------------------------- | ---------- | -------------------------------------------------------------------------------------------------------------------- |
-| `Header`    | none (reads `mainNav`, `social`, `siteLogo`)  | every page | Sticky, translucent. Signature centred as a framed home button captioned Начало / Home, nav beneath, social out left |
-| `Footer`    | none (reads `contact`, `social`, `SITE_NAME`) | every page | Contact details rather than links — the target has no footer nav                                                     |
-| `MobileNav` | `items`                                       | `Header`   | **Client.** The only one — see below                                                                                 |
+| Component   | Props                                        | Used by    | Notes                                                                                                   |
+| ----------- | -------------------------------------------- | ---------- | ------------------------------------------------------------------------------------------------------- |
+| `Header`    | none (reads `mainNav`, `social`, `siteLogo`) | every page | Sticky. Signature centred as a framed home button captioned Начало / Home, nav beneath, social out left |
+| `Footer`    | none (reads `contact`, `social`, `navFor`)   | every page | Contact details rather than links — the target has no footer nav                                        |
+| `MobileNav` | `items`                                      | `Header`   | **Client.** The only one — see below                                                                    |
 
 ## Sections
 
 | Component           | Props                                        | Used by                            | Notes                                                                                                                                                                                                                                             |
 | ------------------- | -------------------------------------------- | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `PageHeader`        | `title`, `intro?`, `image?`, `frame?`        | 4 galleries, `/novini`, both posts | Banner with the title over it from `sm` up, under it on a phone. Without `image` it degrades to a centred title; `frame: "whole"` keeps the photo's 3:2                                                                                           |
+| `PageHeader`        | `title`, `image?`, `frame?`                  | 4 galleries, `/novini`, both posts | Banner with the title over it from `sm` up, under it on a phone. Without `image` it degrades to a centred title; `frame: "whole"` keeps the photo's 3:2                                                                                           |
 | `ArtworkGallery`    | `artworks`, `groups?`, `columns?`, `layout?` | 4 galleries                        | The workhorse: one block per work — photographs, caption, optional `text` prose. `groups` adds titled runs (a cycle), each with optional button `links` under its heading; `layout: "justified"` sets a row at one common height with no cropping |
 | `HomeHero`          | `portrait`, `signature`, `statement`         | `/`                                | Portrait beside signature and statement; stacks below `lg`                                                                                                                                                                                        |
 | `PortfolioGrid`     | `heading`, `items`                           | `/`                                | The four disciplines as title-over-image cards, 2 columns on a phone                                                                                                                                                                              |
 | `GalleryPagination` | `current`                                    | 4 galleries                        | Prev/next derived from `galleryChain`, not written per page                                                                                                                                                                                       |
-| `TextBlock`         | `paragraphs`, `heading?`, `tone?`, `lead?`   | both posts                         | Running prose at reading measure                                                                                                                                                                                                                  |
+| `TextBlock`         | `paragraphs`                                 | both posts                         | Running prose at reading measure                                                                                                                                                                                                                  |
 | `VideoGrid`         | `videos`, `heading?`, `note?`                | `/filmi`                           | Lazy `youtube-nocookie` iframes                                                                                                                                                                                                                   |
 | `Reviews`           | `heading`, `reviews`                         | `/recenzii`                        | Full attributed texts; `quote` for a short remark, `lang` for a text left untranslated                                                                                                                                                            |
 | `BioProfile`        | `name`, `portrait`, `standfirst`, `groups`   | `/bio`                             | Name (`h1`) and portrait beside a grouped factual record; an item may carry sub-lines (a touring exhibition)                                                                                                                                      |
@@ -66,7 +66,7 @@ Without these, a bilingual site duplicates every page's JSX once per language.
 | `Container`     | `children`, `className?`, `width?`                    | `wide` (1400px) or `text` (reading measure)                                   |
 | `Section`       | `tone?`, `id?`, `className?`                          | Full-bleed band: `paper`, `mist` or `ink`                                     |
 | `InstagramIcon` | `className?`                                          | Inline SVG — no icon font, no image request                                   |
-| `ZoomableImage` | `src`, `alt`, `width`, `height`, `sizes`, `priority?` | **Client.** Gallery image that opens full-screen                              |
+| `ZoomableImage` | `src`, `alt`, `width`, `height`, `sizes`, `priority?` | **Client.** Gallery image that opens full-screen in a native `<dialog>`       |
 | `ButtonLinks`   | `links`, `className?`                                 | Centred row of outlined button links — the sculpture cycle's Reviews / Movies |
 
 ## Client components

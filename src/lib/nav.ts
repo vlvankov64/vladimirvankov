@@ -24,7 +24,7 @@ const nav: NavSource[] = [
   { label: { bg: "Биография", en: "Biography" }, href: "/bio" },
   { label: { bg: "Рецензии", en: "Reviews" }, href: "/recenzii" },
   { label: { bg: "Филми", en: "Movies" }, href: "/filmi" },
-  { label: { bg: "Новини", en: "News" }, href: "/novini" },
+  // Новини (/novini) is left out until its two posts have real text; see docs/remaining-work.md.
 ];
 
 /** Header and footer navigation for one locale, with hrefs already localised. */
@@ -77,7 +77,6 @@ export const social = [
  */
 export const siteLogo = {
   src: "/assets/signature-2.png",
-  alt: "Владимир Ванков",
   width: 782,
   height: 440,
 };

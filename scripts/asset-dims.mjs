@@ -6,8 +6,7 @@
  *
  *   ./bin/dev dims
  *
- * The reference count needs `reference/raw/` to be populated — run ./scripts/snapshot.sh
- * first, or ignore that column.
+ * The reference count reads the saved pages of the original site in `reference/raw/`.
  */
 import { readdir, readFile, stat } from "node:fs/promises";
 import path from "node:path";

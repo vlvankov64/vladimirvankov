@@ -86,13 +86,13 @@ export function galleryHeader(gallery: BilingualGallery, locale: Locale): PageHe
 }
 
 /**
- * Everything `ArtworkGallery` needs except `zoomLabel`, which is an interface string the
- * page supplies from `src/lib/ui.ts` — content and chrome come from different places.
+ * Everything `ArtworkGallery` needs except `zoomLabel` and `closeLabel`, interface strings
+ * the page supplies from `src/lib/ui.ts` — content and chrome come from different places.
  */
 export function galleryBody(
   gallery: BilingualGallery,
   locale: Locale,
-): Omit<ArtworkGalleryProps, "zoomLabel"> {
+): Omit<ArtworkGalleryProps, "zoomLabel" | "closeLabel"> {
   const resolve = (work: BilingualWork) => ({
     title: work.title?.[locale],
     lines: work.lines?.[locale],

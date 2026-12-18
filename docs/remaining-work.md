@@ -5,14 +5,12 @@ of a session.
 
 ## Status
 
-**All 9 pages ported in two languages (18 routes) and verified.** `./bin/dev check` clean, `./bin/dev build` prerenders every
+**Live at https://vladimirvankov.com: 11 pages in two languages (22 routes).** `./bin/dev check` clean, `./bin/dev build` prerenders every
 route static, comparison sheets reviewed at 390 / 834 / 1440.
 
 ## Setup — done
 
 - [x] `site.config.json` points at the target
-- [x] Target domain permissions in `.claude/settings.local.json` (personal, gitignored — the shared
-      `.claude/settings.json` stays free of any target-specific entry)
 - [x] Recon written up in `docs/research-notes.md`
 - [x] Project renamed from the framework's `web-clone` placeholder to `vladimirvankov-web` in
       `package.json`, `package-lock.json`, `compose.yaml`, `compose.prod.yaml` and
@@ -27,7 +25,7 @@ route static, comparison sheets reviewed at 390 / 834 / 1440.
 ## Foundation — done
 
 - [x] Palette and type scale in `src/app/globals.css`, documented
-- [x] Cormorant Garamond + Poppins via `next/font`, with the Cyrillic subset
+- [x] Montserrat via `next/font`, with the Cyrillic subset
 - [x] Nav, gallery chain and contact details in `src/lib/nav.ts`
 - [x] `Header`, `Footer`, `MobileNav`, `Container`, `Section`
 
@@ -42,16 +40,14 @@ route static, comparison sheets reviewed at 390 / 834 / 1440.
 
 - [x] `./bin/dev check`
 - [x] `./bin/dev build`
-- [x] `./scripts/compare.sh` at all three widths
-- [x] `./bin/dev prod` — all 9 routes 200, both redirects 308, and all 85 assets served from the
+- [x] Compared with the original at all three widths
+- [x] `./bin/dev prod` — all routes 200, both redirects 308, and all 85 assets served from the
       case-sensitive Linux layer with no failures
-- [ ] Deployment, if wanted — `docs/deployment.md`
+- [x] Deployment: Vercel publishes `main` — `docs/deployment.md`
 
 ## Open questions
 
-| Question                                                                                                                                                    | Blocks                   | Raised     |
-| ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------ | ---------- |
-| Both `/novini` posts are unedited Squarespace template content. Real titles, dates and bodies needed, or the section should be dropped                      | `/novini` and both posts | this clone |
-| Is `Untitled-1.jpg` the intended banner for the sculpture page, or a working file left in place?                                                            | nothing — cosmetic       | this clone |
-| Should the galleries move from `/home/<slug>` to `/<slug>`, with redirects from the old paths?                                                              | nothing — a decision     | this clone |
-| Poppins has no Cyrillic subset; Cyrillic body copy falls back to the system stack, as it does on the original. Pick a Cyrillic-capable sans if that matters | nothing — cosmetic       | this clone |
+| Question                                                                                                                                                                                                                                                | Blocks                   | Raised     |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------ | ---------- |
+| Both `/novini` posts are unedited Squarespace template content. Hidden from the menu and the sitemap until the owner sends real titles, dates and bodies. To restore: add the line back in `src/lib/nav.ts` and the three paths in `scripts/routes.txt` | `/novini` and both posts | this clone |
+| Should the galleries move from `/home/<slug>` to `/<slug>`, with redirects from the old paths?                                                                                                                                                          | nothing — a decision     | this clone |

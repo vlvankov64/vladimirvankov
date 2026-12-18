@@ -3,8 +3,6 @@ import { Container } from "@/components/ui/Container";
 
 export type PageHeaderProps = {
   title: string;
-  /** Optional standfirst under the title. */
-  intro?: string;
   image?: { src: string; alt: string; width: number; height: number };
   /**
    * `wide` (default): a letterbox crop, 16:10 on phones and 21:9 from `sm`.
@@ -25,12 +23,11 @@ export type PageHeaderProps = {
  * Over a busy photograph at 390 px the original's overlaid title is close to
  * unreadable, which is why the phone layout moves it out rather than dimming it.
  */
-export function PageHeader({ title, intro, image, frame = "wide" }: PageHeaderProps) {
+export function PageHeader({ title, image, frame = "wide" }: PageHeaderProps) {
   if (!image) {
     return (
       <Container className="pt-12 pb-8 text-center lg:pt-20">
         <h1 className="font-display text-4xl text-ink lg:text-6xl">{title}</h1>
-        {intro && <p className="mx-auto mt-6 max-w-2xl text-ink/70">{intro}</p>}
       </Container>
     );
   }
@@ -64,12 +61,6 @@ export function PageHeader({ title, intro, image, frame = "wide" }: PageHeaderPr
           </h1>
         </Container>
       </div>
-
-      {intro && (
-        <Container width="text" className="pt-8">
-          <p className="text-center leading-relaxed text-ink/70">{intro}</p>
-        </Container>
-      )}
     </div>
   );
 }

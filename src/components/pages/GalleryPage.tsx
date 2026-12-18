@@ -23,7 +23,11 @@ export function GalleryPage({
   return (
     <>
       <PageHeader {...galleryHeader(gallery, locale)} />
-      <ArtworkGallery {...galleryBody(gallery, locale)} zoomLabel={strings.enlarge} />
+      <ArtworkGallery
+        {...galleryBody(gallery, locale)}
+        zoomLabel={strings.enlarge}
+        closeLabel={strings.close}
+      />
       <GalleryPagination
         current={canonicalHref}
         locale={locale}

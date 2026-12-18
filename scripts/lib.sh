@@ -28,17 +28,8 @@ origin() {
   echo "$value"
 }
 
-# Strip blank lines and # comments from a list file (routes.txt, assets.txt).
+# Strip blank lines and # comments from a list file (assets.txt).
 read_list() {
   sed -e 's/[[:space:]]*#.*$//' -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//' "$1" |
     grep -v '^$' || true
-}
-
-# /products/some-thing -> products__some-thing ; / -> index
-route_slug() {
-  if [ "$1" = "/" ]; then
-    echo index
-  else
-    echo "${1#/}" | tr '/' '_' | sed 's/_/__/g'
-  fi
 }

@@ -79,16 +79,10 @@ for (const file of files) {
 
   const input = await readFile(file);
   const meta = await sharp(input).metadata();
-  const longest = Math.max(meta.width ?? 0, meta.height ?? 0);
 
-  let pipeline = sharp(input).rotate(); // honour EXIF orientation before stripping it
-  if (longest > MAX) {
-    pipeline = pipeline.resize({
-      width: meta.width >= meta.height ? MAX : undefined,
-      height: meta.height > meta.width ? MAX : undefined,
-      withoutEnlargement: true,
-    });
-  }
+  let pipeline = sharp(input)
+    .rotate() // honour EXIF orientation before stripping it
+    .resize({ width: MAX, height: MAX, fit: "inside", withoutEnlargement: true });
   if (ext === ".png") {
     pipeline = pipeline.png({ compressionLevel: 9, palette: true });
   } else if (ext === ".webp") {
