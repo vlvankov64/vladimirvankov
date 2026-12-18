@@ -9,7 +9,7 @@ import type { BioItem } from "@/components/sections";
  * Transcribed verbatim, with whitespace normalised and only obvious slips corrected
  * ("Оновател", stray spaces before commas and inside quotes, a missing comma). The
  * document's own headings (ИЗЛОЖБИ, МЕЖДУНАРОДНИ ИЗЛОЖБИ, ГРУПОВИ ИЗЛОЖБИ) become the
- * group headings; "Образование" and "Професионален опит" are ours, grouping the
+ * group headings, with СЪВМЕСТНИ ИЗЛОЖБИ added between the last two on 2026-12-18; "Образование" and "Професионален опит" are ours, grouping the
  * document's lines in their own order so the record can be scanned.
  */
 
@@ -120,6 +120,20 @@ export const groups: { heading?: Localized<string>; items: Localized<BioItem>[] 
       {
         bg: "Коледна изложба в галерия VIVA ART – Виена – 2015 – участие",
         en: "Christmas exhibition VIVA ART Gallery – Vienna – 2015 – Participation",
+      },
+    ],
+  },
+  {
+    // Added in the owner's revision of 2026-12-18; English translated, not supplied.
+    heading: { bg: "Съвместни изложби", en: "Joint exhibitions" },
+    items: [
+      {
+        bg: "Коледни мечти – 2026 – Градска галерия „Професор Илия Петров“ – Разград",
+        en: "Christmas Dreams – 2026 – Professor Iliya Petrov City Gallery – Razgrad",
+      },
+      {
+        bg: "Полазникът иде – 2026 – Галерия „Недев“ – Стара Загора",
+        en: "The Polaznik Is Coming – 2026 – Nedev Gallery – Stara Zagora",
       },
     ],
   },

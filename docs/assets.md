@@ -86,18 +86,19 @@ Regenerate with `./bin/dev dims`. `Pages` counts how many snapshots reference th
 
 ## Owner-supplied assets
 
-Added in the revisions of 2026-11-17 and 2026-12-08 from `planned_changes/` (gitignored), renamed to
-URL-safe lowercase names and run through `./bin/dev optimize` like everything else (2026-11-17: 3.7 MB → 0.75 MB; 2026-12-08: 864 KB → 130 KB).
+Added in the revisions of 2026-11-17, 2026-12-08 and 2026-12-18 from `planned_changes/` (gitignored), renamed to
+URL-safe lowercase names and run through `./bin/dev optimize` like everything else (2026-11-17: 3.7 MB → 0.75 MB; 2026-12-08: 864 KB → 130 KB; 2026-12-18: 1.6 MB PNG → 106 KB JPEG, 2000×706).
 
-| File                           | Dimensions | Size   | Used by                        |
-| ------------------------------ | ---------- | ------ | ------------------------------ |
-| `/assets/pieta.jpg`            | 1353×1800  | 148 KB | Скулптура — Пиета              |
-| `/assets/i-go-on-1.jpg`        | 1350×1800  | 184 KB | Скулптура — Продължавам        |
-| `/assets/i-go-on-2.jpg`        | 1350×1800  | 171 KB | Скулптура — Продължавам        |
-| `/assets/my-way-1…4.jpg`       | ~445×594   | ~22 KB | Скулптура — Моят път           |
-| `/assets/an-old-secret.jpg`    | 1523×1800  | 178 KB | Бижута — Стара тайна           |
-| `/assets/almost-the-one.jpg`   | 1355×768   | 89 KB  | Скулптура — (почти) моят човек |
-| `/assets/your-compromises.jpg` | 1376×783   | 41 KB  | Скулптура — Твоите компромиси  |
+| File                           | Dimensions | Size   | Used by                           |
+| ------------------------------ | ---------- | ------ | --------------------------------- |
+| `/assets/pieta.jpg`            | 1353×1800  | 148 KB | Скулптура — Пиета                 |
+| `/assets/i-go-on-1.jpg`        | 1350×1800  | 184 KB | Скулптура — Продължавам           |
+| `/assets/i-go-on-2.jpg`        | 1350×1800  | 171 KB | Скулптура — Продължавам           |
+| `/assets/my-way-1…4.jpg`       | ~445×594   | ~22 KB | Скулптура — Моят път              |
+| `/assets/an-old-secret.jpg`    | 1523×1800  | 178 KB | Бижута — Стара тайна              |
+| `/assets/almost-the-one.jpg`   | 1355×768   | 89 KB  | Скулптура — (почти) моят човек    |
+| `/assets/your-compromises.jpg` | 1376×783   | 41 KB  | Скулптура — Твоите компромиси     |
+| `/assets/personal-gravity.jpg` | 2000×706   | 106 KB | Скулптура — Персонална гравитация |
 
 **The four "My way" photographs arrived at ~445 px wide.** They sit in one justified row, which
 keeps them near native size on desktop; a larger version would be worth asking for.

@@ -10,7 +10,7 @@ import type { BilingualGallery, BilingualWork } from "@/lib/gallery";
  * (V.Vankov-Texts WhereToNow-BG/EN), transcribed with only obvious typos corrected.
  */
 
-/** The newest works, shown first: three bronzes, then two works on marble bases. */
+/** The newest works, shown first: three bronzes, two works on marble bases, then one on travertine. */
 const newWorks: BilingualWork[] = [
   {
     title: { bg: "Пиета", en: "Pieta" },
@@ -46,6 +46,15 @@ const newWorks: BilingualWork[] = [
     title: { bg: "Твоите компромиси", en: "Your Compromises" },
     lines: { bg: ["стомана, мраморен постамент"], en: ["steel, marble base"] },
     photos: [{ src: "/assets/your-compromises.jpg", width: 1376, height: 783 }],
+  },
+  // Added in the owner's revision of 2026-12-18, after "Your Compromises".
+  {
+    title: {
+      bg: "Персонална гравитация (защо все на мен...)",
+      en: "Personal Gravity (Why Always Me…)",
+    },
+    lines: { bg: ["травертин, стъкло"], en: ["travertine, glass"] },
+    photos: [{ src: "/assets/personal-gravity.jpg", width: 2000, height: 706 }],
   },
 ];
 
